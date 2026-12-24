@@ -1,5 +1,5 @@
 // Daylight over 24 hours of Belfast time, drawn like the engraving on a bank note.
-// Each line is the sun's height for one place between Gurugram and New York; the three cities are the bold ones.
+// Each line is the sun's height for one place west of Gurugram; the bold ones are Gurugram and Belfast.
 
 const W = 1440;
 const HORIZON = 232;

@@ -28,8 +28,8 @@ export function DuskToDawnServices({ region: m }: DuskToDawnServicesProps) {
     <section
       id="services"
       style={{
-        background: "#071336",
-        color: "#ffffff",
+        background: "#ffffff",
+        color: "#14285f",
         padding: "88px 24px 72px",
       }}
     >
@@ -41,7 +41,7 @@ export function DuskToDawnServices({ region: m }: DuskToDawnServicesProps) {
             lineHeight: 1.06,
             letterSpacing: "-0.03em",
             margin: "0 0 34px",
-            color: "#ffffff",
+            color: "#14285f",
           }}
         >
           From dusk to dawn, seven jobs done
@@ -168,7 +168,7 @@ export function DuskToDawnServices({ region: m }: DuskToDawnServicesProps) {
           </Link>
         </div>
 
-        <p style={{ margin: "18px 0 0", fontSize: 13, color: "#c3cde2" }}>
+        <p style={{ margin: "18px 0 0", fontSize: 13, color: "#46536f" }}>
           Names and figures are samples.
         </p>
       </div>

@@ -1,7 +1,4 @@
-"use client";
-
-// The globe seen from above Europe. Cities sit at their real latitude and longitude, and the routes are great circles.
-import { useRegion } from "./RegionProvider";
+// The globe seen from above Europe. Cities sit at their real latitude and longitude, and the route is a great circle.
 
 const RADIUS = 280;
 const RAD = Math.PI / 180;
@@ -12,7 +9,6 @@ type Point = [number, number, number];
 const CITIES = {
   gurugram: [28.46, 77.03],
   uk: [54.6, -5.93],
-  us: [40.71, -74.01],
 } as const;
 
 const toVector = (lat: number, lon: number): Point => {
@@ -60,36 +56,32 @@ function route(from: readonly [number, number], to: readonly [number, number]) {
     .join("");
 }
 
-const ROUTES = { uk: route(CITIES.uk, CITIES.gurugram), us: route(CITIES.us, CITIES.gurugram) };
+const ROUTE = route(CITIES.uk, CITIES.gurugram);
 
 const LABELS = [
   { key: "uk", name: "Belfast", dx: -18, dy: 32, anchor: "end" },
-  { key: "us", name: "New York", dx: -4, dy: 46, anchor: "middle" },
   { key: "gurugram", name: "Gurugram", dx: 6, dy: 46, anchor: "end" },
 ] as const;
 
 /** Colours come from CSS: `.globe` for light backgrounds, `.globe[data-dark]` for dark ones */
 export function Globe({ dark = false }: { dark?: boolean }) {
-  const { region } = useRegion();
-  const other = region === "uk" ? "us" : "uk";
   return (
     <svg
       className="globe"
       data-dark={dark || undefined}
       viewBox="-300 -312 600 612"
       role="img"
-      aria-label="Globe with routes from Belfast and New York to Gurugram in India"
+      aria-label="Globe with a route from Belfast to Gurugram in India"
     >
       <circle className="globe-sea" r={RADIUS} />
       <path className="globe-grid" d={GRID} />
       <circle className="globe-edge" r={RADIUS} />
-      <path className="globe-route" d={ROUTES[other]} />
-      <path className="globe-route" data-active="" d={ROUTES[region]} />
-      <path className="globe-parcel" pathLength={100} d={ROUTES[region]} />
+      <path className="globe-route" d={ROUTE} />
+      <path className="globe-parcel" pathLength={100} d={ROUTE} />
       {LABELS.map((c) => {
         const [x, y] = toScreen(toVector(CITIES[c.key][0], CITIES[c.key][1])).split(" ").map(Number);
         return (
-          <g key={c.key} className="globe-city" data-active={c.key !== other ? "" : undefined}>
+          <g key={c.key} className="globe-city">
             <circle cx={x} cy={y} r={14} opacity={0.22} />
             <circle cx={x} cy={y} r={6.5} />
             <text x={x + c.dx} y={y + c.dy} textAnchor={c.anchor}>

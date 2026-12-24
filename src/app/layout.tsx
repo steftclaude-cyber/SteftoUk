@@ -18,11 +18,11 @@ const plusJakartaSans = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Stefto Global | Accounting and bookkeeping for UK and US firms",
+    default: "Stefto Global | Accounting and bookkeeping for UK firms",
     template: "%s | Stefto Global",
   },
   description:
-    "Your UK and US accounting and bookkeeping, sorted by a team in India and checked before it reaches you.",
+    "Your UK accounting and bookkeeping, sorted by a team in India and checked before it reaches you.",
   openGraph: { siteName: "Stefto Global", type: "website", images: ["/images/stefto-logo.png"] },
   icons: { icon: "/images/stefto-logo.png" },
 };

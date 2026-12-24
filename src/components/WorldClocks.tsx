@@ -5,7 +5,6 @@ import { Rosette } from "./Engraving";
 
 const CLOCKS = [
   { city: "Belfast", zone: "Europe/London" },
-  { city: "New York", zone: "America/New_York" },
   { city: "Gurugram", zone: "Asia/Kolkata" },
 ];
 
@@ -21,7 +20,7 @@ function readClock(now: Date, timeZone: string) {
   return { day: get("weekday"), hour: get("hour"), minute: get("minute") };
 }
 
-/** Live time in the three cities. The hands appear once the page has loaded in the browser. */
+/** Live time in both cities. The hands appear once the page has loaded in the browser. */
 export function WorldClocks() {
   const [now, setNow] = useState<Date | null>(null);
 

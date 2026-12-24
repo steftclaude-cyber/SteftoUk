@@ -31,15 +31,6 @@ const CITY_ROWS: CityRow[] = [
     widthPct: (8.5 / 24) * 100,
     barColor: "#5c6884",
   },
-  {
-    city: "New York",
-    flag: "/images/flag-us.svg",
-    label: "09:00 to 17:00 local",
-    // EST (UTC-5): 09:00–17:00 -> GMT (Belfast): 14:00–22:00
-    leftPct: (14 / 24) * 100,
-    widthPct: (8 / 24) * 100,
-    barColor: "#5c6884",
-  },
 ];
 
 const HOUR_TICKS = [

@@ -8,7 +8,7 @@ import { PeopleSection } from "@/components/sections/PeopleSection";
 
 export const metadata: Metadata = {
   title: "About us",
-  description: "Stefto Global is the UK and US accounting arm of the Stefto Group, which has worked in India since 2007.",
+  description: "Stefto Global is the UK accounting arm of the Stefto Group, which has worked in India since 2007.",
   alternates: { canonical: "/about" },
 };
 
@@ -17,7 +17,7 @@ export default function AboutPage() {
     <>
       <PageHero
         title="A new name in accounting, from a group working since 2007"
-        lead="Stefto Global brings the Stefto Group's people and process to UK and US accounting. Shaleen Sharma leads it and will take your first call."
+        lead="Stefto Global brings the Stefto Group's people and process to UK accounting. Shaleen Sharma leads it and will take your first call."
         background="#dd222d"
         actions={
           <Link href="/contact" className="btn-3d btn-3d-light">

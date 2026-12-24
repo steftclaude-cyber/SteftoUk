@@ -6,6 +6,8 @@ import { ContactRosette } from "@/components/Engraving";
 import { useRegion } from "@/components/RegionProvider";
 import { SERVICE_SLUGS } from "@/lib/services";
 
+const EMAIL = "enquiries@stefto.co.uk";
+
 export function ContactSection({ page = false }: { page?: boolean }) {
   const { data: m } = useRegion();
   const Heading = page ? "h1" : "h2";
@@ -20,7 +22,17 @@ export function ContactSection({ page = false }: { page?: boolean }) {
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSent("Preview only: the form sends once the site is live.");
+    const form = new FormData(e.currentTarget);
+    const service = m.services[SERVICE_SLUGS.findIndex((slug) => slug === need)]?.t ?? "Something else";
+    const lines = [
+      `Name: ${form.get("name")}`,
+      `Email: ${form.get("email")}`,
+      `Company: ${form.get("company") || "-"}`,
+      `I need help with: ${service}`,
+    ];
+    // There is no form service yet, so the visitor's own email app sends the message
+    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Call request: ${service}`)}&body=${encodeURIComponent(lines.join("\r\n"))}`;
+    setSent(`Your email app should open with the details filled in. Press send there, or write to ${EMAIL}.`);
   };
 
   return (
@@ -46,8 +58,8 @@ export function ContactSection({ page = false }: { page?: boolean }) {
               Judge the result before you commit. Shaleen Sharma leads Stefto Global and will take the first call.
             </p>
             <p style={{ margin: 0 }}>
-              <a href="mailto:enquiries@stefto.co.uk" style={{ color: "#ffffff", fontWeight: 700 }}>
-                enquiries@stefto.co.uk
+              <a href={`mailto:${EMAIL}`} style={{ color: "#ffffff", fontWeight: 700 }}>
+                {EMAIL}
               </a>
               <br />
               [UK phone number]

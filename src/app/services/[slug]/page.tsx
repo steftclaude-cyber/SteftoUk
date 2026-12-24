@@ -21,10 +21,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isService(slug)) return {};
   const i = SERVICE_SLUGS.indexOf(slug);
   const uk = REGION_DATA.uk.services[i];
-  const us = REGION_DATA.us.services[i];
   return {
-    title: uk.t === us.t ? uk.t : `${uk.t}, ${us.t}`,
-    description: `${uk.d} Prepared in India and checked by a second person, for UK and US firms.`,
+    title: uk.t,
+    description: `${uk.d} Prepared in India and checked by a second person, for UK firms.`,
     alternates: { canonical: `/services/${slug}` },
   };
 }

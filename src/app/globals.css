@@ -850,14 +850,8 @@ html {
 }
 .globe-route {
   fill: none;
-  stroke: #14285f;
-  stroke-width: 2;
-  stroke-dasharray: 3 7;
-}
-.globe-route[data-active] {
   stroke: #dd222d;
   stroke-width: 3.5;
-  stroke-dasharray: none;
 }
 .globe-parcel {
   fill: none;
@@ -878,7 +872,7 @@ html {
 .globe-city {
   fill: #14285f;
 }
-.globe-city[data-active] circle {
+.globe-city circle {
   fill: #dd222d;
 }
 .globe-city text {
@@ -896,9 +890,6 @@ html {
   stroke: #9db8f0;
 }
 .globe[data-dark] .globe-route {
-  stroke: #ffffff;
-}
-.globe[data-dark] .globe-route[data-active] {
   stroke: #ffc94d;
 }
 .globe[data-dark] .globe-parcel {
@@ -907,7 +898,7 @@ html {
 .globe[data-dark] .globe-city {
   fill: #ffffff;
 }
-.globe[data-dark] .globe-city[data-active] circle {
+.globe[data-dark] .globe-city circle {
   fill: #ffc94d;
 }
 .globe[data-dark] .globe-city text {
@@ -944,9 +935,9 @@ html {
 
 .clocks {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  max-width: 520px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 400px;
   margin: 0;
   padding: 0;
   list-style: none;

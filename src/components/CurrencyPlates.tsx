@@ -1,7 +1,4 @@
-"use client";
-
 import { Rosette } from "./Engraving";
-import { useRegion } from "./RegionProvider";
 
 function Plate({ sign, id, petals, x, y, size, fill }: { sign: string; id: string; petals: number; x: number; y: number; size: number; fill: string }) {
   return (
@@ -23,13 +20,12 @@ function Plate({ sign, id, petals, x, y, size, fill }: { sign: string; id: strin
   );
 }
 
-/** Pound and dollar, engraved like bank-note seals. The chosen country's currency is in front. */
+/** Pound and percent, for money and tax, engraved like bank-note seals */
 export function CurrencyPlates() {
-  const { uk } = useRegion();
   return (
     <svg className="currency-plates" viewBox="0 0 520 400" aria-hidden="true">
-      <Plate sign={uk ? "$" : "£"} id="plate-back" petals={16} x={378} y={132} size={1.12} fill="#0e57a6" />
-      <Plate sign={uk ? "£" : "$"} id="plate-front" petals={11} x={190} y={226} size={1.58} fill="#dd222d" />
+      <Plate sign="%" id="plate-back" petals={16} x={378} y={132} size={1.12} fill="#0e57a6" />
+      <Plate sign="£" id="plate-front" petals={11} x={190} y={226} size={1.58} fill="#dd222d" />
     </svg>
   );
 }
