@@ -1,0 +1,313 @@
+/* .nav is not positioned: the card is placed in SiteHeader's .inner */
+.nav {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 100%;
+}
+
+/* the blue fill slides up on hover, as on stefto.com */
+.item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  background: linear-gradient(#1c44b4, #1c44b4) no-repeat 0 100% / 100% 0;
+  color: #334155;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-size 0.3s ease-out, color 0.3s;
+}
+
+/* full header height, so the pointer never leaves an item on its way to the card */
+.item::before {
+  content: "";
+  position: absolute;
+  inset: -15px -2px;
+}
+
+.item:hover,
+.item[aria-expanded="true"] {
+  background-size: 100% 100%;
+  color: #ffffff;
+}
+
+.item[data-current]:not(:hover, [aria-expanded="true"]) {
+  color: #1c44b4;
+  box-shadow: inset 0 -2px #1c44b4;
+}
+
+.chevron {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.item[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+/* the page behind goes soft while a panel is open */
+.veil {
+  position: fixed;
+  inset: 64px 0 0;
+  z-index: -1;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  background: rgba(15, 28, 70, 0.16);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  transition: opacity 0.22s ease-in, visibility 0s 0.22s;
+}
+
+.veil[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease-out, visibility 0s;
+}
+
+/* the card rolls down out of the header */
+.drop {
+  position: absolute;
+  top: 100%;
+  left: 40px;
+  right: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+  visibility: hidden;
+  clip-path: inset(0 -60px 100% -60px);
+  pointer-events: none;
+  transition: clip-path 0.2s cubic-bezier(0.45, 0.05, 0.55, 0.95), visibility 0s 0.2s;
+}
+
+.drop[data-open] {
+  visibility: visible;
+  clip-path: inset(0 -60px -60px -60px);
+  pointer-events: auto;
+  transition: clip-path 0.3s cubic-bezier(0.45, 0.05, 0.55, 0.95), visibility 0s;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-top: 3px solid #1c44b4;
+  background: #ffffff;
+  box-shadow: 0 18px 36px -18px rgba(0, 0, 0, 0.14), 0 30px 45px -30px rgba(20, 40, 95, 0.35);
+}
+
+.pane {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.pane[data-scroll] {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.pane > * {
+  min-height: 100%;
+}
+
+.pane[data-side] {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.pane[data-side="left"] {
+  transform: translateX(-20%);
+}
+
+.pane[data-side="right"] {
+  transform: translateX(20%);
+}
+
+.drop[data-morph] .card {
+  transition: height 0.36s cubic-bezier(0.4, 0.05, 0.2, 1);
+}
+
+.drop[data-morph] .pane {
+  transition: opacity 0.28s ease, transform 0.5s var(--ease), visibility 0s;
+}
+
+.drop[data-morph] .pane[data-side] {
+  transition: opacity 0.2s ease, transform 0.5s var(--ease), visibility 0s 0.2s;
+}
+
+.drop[data-open]:not([data-morph]) .pane:not([data-side]) [data-rise] {
+  animation: rise 0.45s var(--ease) 60ms backwards;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+
+/* inside a panel */
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  box-sizing: border-box;
+  color: #14285f;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.section {
+  flex: 1;
+  padding: 28px 32px 32px;
+}
+
+.title {
+  margin: 0;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5edf5;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.list {
+  display: grid;
+  gap: 20px 28px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 3px 12px;
+  text-decoration: none;
+}
+
+.icon {
+  grid-row: span 2;
+  margin-top: 1px;
+  color: #dd222d;
+}
+
+.icon svg {
+  display: block;
+}
+
+.name,
+.moreLink,
+.promoLink {
+  color: #1c44b4;
+  font-weight: 700;
+}
+
+.text {
+  color: #46557a;
+  text-wrap: balance;
+}
+
+.arrow {
+  display: inline-block;
+  margin: 0 -19px 0 5px;
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.arrowLine {
+  stroke-dasharray: 12;
+  stroke-dashoffset: 12;
+  transition: stroke-dashoffset 0.3s;
+}
+
+.arrowHead {
+  transform: translateX(-8px);
+  transition: transform 0.3s;
+}
+
+:is(.link, .moreLink, .promo):is(:hover, :focus-visible) .arrow {
+  opacity: 1;
+}
+
+:is(.link, .moreLink, .promo):is(:hover, :focus-visible) .arrowLine {
+  stroke-dashoffset: 0;
+}
+
+:is(.link, .moreLink, .promo):is(:hover, :focus-visible) .arrowHead {
+  transform: none;
+}
+
+.more {
+  display: flex;
+  gap: 36px;
+  padding: 15px 32px 17px;
+  border-top: 1px solid #e5edf5;
+}
+
+.moreLink {
+  text-decoration: none;
+}
+
+.side {
+  padding: 28px 24px;
+  border-left: 1px solid #e5edf5;
+  background: #f5f8fc;
+}
+
+.promo {
+  display: block;
+  overflow: hidden;
+  border: 1px solid #d5e0ee;
+  background: #ffffff;
+  text-decoration: none;
+  transition: box-shadow 0.3s;
+}
+
+.promo:hover {
+  box-shadow: 0 12px 24px -16px rgba(20, 40, 95, 0.4);
+}
+
+.promo img {
+  display: block;
+  width: 100%;
+  height: 110px;
+  object-fit: cover;
+  object-position: top;
+}
+
+.promoBody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+}
+
+.promoTitle {
+  color: #14285f;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.promoLink {
+  margin-top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .nav * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
