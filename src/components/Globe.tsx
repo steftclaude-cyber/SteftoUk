@@ -59,8 +59,8 @@ function route(from: readonly [number, number], to: readonly [number, number]) {
 const ROUTE = route(CITIES.uk, CITIES.gurugram);
 
 const LABELS = [
-  { key: "uk", name: "Belfast", dx: -18, dy: 32, anchor: "end" },
-  { key: "gurugram", name: "Gurugram", dx: 6, dy: 46, anchor: "end" },
+  { key: "uk", name: "UK", dx: -18, dy: 32, anchor: "end" },
+  { key: "gurugram", name: "India", dx: 6, dy: 46, anchor: "end" },
 ] as const;
 
 /** Colours come from CSS: `.globe` for light backgrounds, `.globe[data-dark]` for dark ones */
@@ -71,7 +71,7 @@ export function Globe({ dark = false }: { dark?: boolean }) {
       data-dark={dark || undefined}
       viewBox="-300 -312 600 612"
       role="img"
-      aria-label="Globe with a route from Belfast to Gurugram in India"
+      aria-label="Globe with a route from the UK to India"
     >
       <circle className="globe-sea" r={RADIUS} />
       <path className="globe-grid" d={GRID} />

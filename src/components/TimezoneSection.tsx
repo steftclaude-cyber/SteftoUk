@@ -14,7 +14,7 @@ interface CityRow {
 
 const CITY_ROWS: CityRow[] = [
   {
-    city: "Gurugram",
+    city: "India",
     flag: "/images/flag-india.svg",
     label: "09:30 to 18:30 local",
     // IST (UTC+5:30): 09:30–18:30 -> GMT (Belfast): 04:00–13:00
@@ -23,7 +23,7 @@ const CITY_ROWS: CityRow[] = [
     barColor: "#0c54a0",
   },
   {
-    city: "Belfast",
+    city: "UK",
     flag: "/images/flag-uk.svg",
     label: "09:00 to 17:30 local",
     // GMT: 09:00–17:30
@@ -51,7 +51,7 @@ function getBelfastTimeMarker(): { pct: number; formatted: string } {
   const hour = Number(parts.find((p) => p.type === "hour")?.value ?? 0) % 24;
   const minute = Number(parts.find((p) => p.type === "minute")?.value ?? 0);
   const pct = ((hour + minute / 60) / 24) * 100;
-  const formatted = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")} Belfast`;
+  const formatted = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")} UK`;
   return { pct, formatted };
 }
 
@@ -59,7 +59,7 @@ export function TimezoneSection() {
   // Stable initial position for SSR; updated immediately on client to live Belfast time
   const [marker, setMarker] = useState<{ pct: number; formatted: string }>({
     pct: (7 / 24) * 100,
-    formatted: "Current Belfast time",
+    formatted: "Current UK time",
   });
 
   useEffect(() => {
@@ -79,7 +79,7 @@ export function TimezoneSection() {
             we reconcile
           </h2>
           <p>
-            Our day in India begins while Belfast is still dark, and overlaps with your morning. Hours below are a sample day shift, shown in Belfast time.
+            Our day in India begins while the UK is still dark, and overlaps with your morning. Hours below are a sample day shift, shown in UK time.
           </p>
         </div>
         <DaylightCurves />

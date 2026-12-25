@@ -47,7 +47,7 @@ export function DaylightCurves() {
       viewBox={`0 0 ${W} 420`}
       preserveAspectRatio="xMinYMid slice"
       role="img"
-      aria-label="Daylight curves: at 04:00 in Belfast the sun is still down, while in Gurugram it is 09:30 and full day"
+      aria-label="Daylight curves: at 04:00 in the UK the sun is still down, while in India it is 09:30 and full day"
     >
       <defs>
         <linearGradient id="dl-night" x1="0" y1="0" x2="0" y2="1">
@@ -72,8 +72,8 @@ export function DaylightCurves() {
       </g>
 
       <path d={`M${x} 24V396`} stroke="#ffffff" strokeWidth={1} strokeDasharray="2 6" />
-      <Marker noon={NOON.gurugram} city="Gurugram, at work" time="09:30" />
-      <Marker noon={NOON.belfast} city="Belfast, still dark" time="04:00" below />
+      <Marker noon={NOON.gurugram} city="India, at work" time="09:30" />
+      <Marker noon={NOON.belfast} city="UK, still dark" time="04:00" below />
     </svg>
   );
 }
