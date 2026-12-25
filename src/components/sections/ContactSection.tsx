@@ -36,7 +36,7 @@ export function ContactSection({ page = false }: { page?: boolean }) {
   };
 
   return (
-    <section id="contact" className={page ? "contact-page" : undefined} style={{ position: "relative", overflow: "hidden", background: "#0e57a6", color: "#ffffff", padding: "112px 24px" }}>
+    <section id="contact" className={`contact-band${page ? " contact-page" : ""}`}>
       {page && <ContactRosette />}
       <div style={{ position: "relative", maxWidth: 1280, margin: "0 auto" }}>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "44px 72px", alignItems: "center" }}>
@@ -44,9 +44,9 @@ export function ContactSection({ page = false }: { page?: boolean }) {
             <Heading
               style={{
                 fontWeight: 800,
-                fontSize: "clamp(34px, 4.2vw, 88px)",
-                lineHeight: 1.05,
-                letterSpacing: "-0.035em",
+                fontSize: "clamp(34px, 4vw, 64px)",
+                lineHeight: 1.08,
+                letterSpacing: "-0.02em",
                 margin: 0,
                 color: "#ffffff",
                 textWrap: "balance",
@@ -54,21 +54,52 @@ export function ContactSection({ page = false }: { page?: boolean }) {
             >
               Hand us your messiest month
             </Heading>
-            <p style={{ fontSize: 20, margin: "22px 0 24px" }}>
-              Judge the result before you commit. Shaleen Sharma leads Stefto Global and will take the first call.
+            <p style={{ fontSize: "clamp(17px, 1.5vw, 20px)", lineHeight: 1.5, margin: "18px 0 28px", color: "rgba(255, 255, 255, 0.86)" }}>
+              Judge the result before you commit.
             </p>
-            <p style={{ margin: 0 }}>
-              <a href={`mailto:${EMAIL}`} style={{ color: "#ffffff", fontWeight: 700 }}>
-                {EMAIL}
-              </a>
-              <br />
-              [UK phone number]
-              <br />
-              [Belfast office address]
-            </p>
+
+            <div className="contact-host">
+              <span className="contact-host-avatar" aria-hidden="true">
+                SS
+              </span>
+              <span>
+                <b>Shaleen Sharma</b>
+                <span>Leads Stefto Global and will take the first call</span>
+              </span>
+            </div>
+
+            <ul className="contact-lines">
+              <li>
+                <span className="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                    <rect x={3} y={5} width={18} height={14} rx={2} />
+                    <path d="M3 7l9 6 9-6" />
+                  </svg>
+                </span>
+                <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              </li>
+              <li>
+                <span className="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" />
+                  </svg>
+                </span>
+                [UK phone number]
+              </li>
+              <li>
+                <span className="contact-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width={16} height={16} fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z" />
+                    <circle cx={12} cy={9} r={2.5} />
+                  </svg>
+                </span>
+                [Belfast office address]
+              </li>
+            </ul>
           </div>
 
-          <div style={{ flex: "1 1 480px", minWidth: 0, background: "#ffffff", borderRadius: 34, padding: 36 }}>
+          <div className="contact-form-card">
+            <p className="contact-form-title">Tell us about your firm</p>
             <form
               onSubmit={handleSubmit}
               style={{
@@ -127,11 +158,11 @@ export function ContactSection({ page = false }: { page?: boolean }) {
               </label>
               <button
                 type="submit"
-                className="btn-3d"
+                className="btn-3d contact-submit"
               >
                 Book a call
               </button>
-              <p role="status" style={{ margin: 0, alignSelf: "center" }}>
+              <p role="status" style={{ gridColumn: "1 / -1", margin: 0, display: sent ? "block" : "none" }}>
                 {sent}
               </p>
               <p className="form-note">
