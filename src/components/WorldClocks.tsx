@@ -4,8 +4,8 @@ import { useEffect, useState } from "react";
 import { Rosette } from "./Engraving";
 
 const CLOCKS = [
-  { city: "Belfast", zone: "Europe/London" },
-  { city: "Gurugram", zone: "Asia/Kolkata" },
+  { city: "UK", zone: "Europe/London" },
+  { city: "India", zone: "Asia/Kolkata" },
 ];
 
 function readClock(now: Date, timeZone: string) {
