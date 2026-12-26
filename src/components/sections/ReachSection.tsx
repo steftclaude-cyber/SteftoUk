@@ -11,7 +11,7 @@ export function ReachSection() {
       <div className="reach-inner">
         <div className="reach-copy">
           <h2>The work travels. Your books stay yours.</h2>
-          <p>Our team in India works inside your own {m.soft}, for firms in the UK.</p>
+          <p>Our team in India works inside your own {m.soft}, for businesses in the UK.</p>
           <WorldClocks />
         </div>
         <Globe />

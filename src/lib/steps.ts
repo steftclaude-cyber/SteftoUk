@@ -21,7 +21,7 @@ export const STEP_PAGES: StepPage[] = [
     background: "#cde1fb",
     dark: false,
     heading: "What to send for each service",
-    note: "We sign an NDA before we see any client data.",
+    note: "We sign an NDA before we see any of your data.",
     questions: [1, 3, 6],
   },
   {

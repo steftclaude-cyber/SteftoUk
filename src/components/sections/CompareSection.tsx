@@ -84,7 +84,7 @@ export function CompareSection() {
           <div>
             <b style={{ fontSize: 18, color: "#0e57a6" }}>NDA first</b>
             <br />
-            Signed before any client data
+            Signed before we see your data
           </div>
         </div>
       </div>

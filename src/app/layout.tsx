@@ -18,7 +18,7 @@ const plusJakartaSans = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Stefto Global | Accounting and bookkeeping for UK firms",
+    default: "Stefto Global | Accounting and bookkeeping for UK businesses",
     template: "%s | Stefto Global",
   },
   description:

@@ -93,7 +93,7 @@ function panelsFor(region: RegionKey): Record<MenuKey, Panel> {
   const m = REGION_DATA[region];
   return {
     services: {
-      title: `Services for ${m.who} clients`,
+      title: `Services for ${m.who} businesses`,
       columns: 3,
       items: m.services.map((s, i) => ({
         name: s.t,

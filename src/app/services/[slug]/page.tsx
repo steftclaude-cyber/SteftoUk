@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const uk = REGION_DATA.uk.services[i];
   return {
     title: uk.t,
-    description: `${uk.d} Prepared in India and checked by a second person, for UK firms.`,
+    description: `${uk.d} Prepared in India and checked by a second person, for UK businesses.`,
     alternates: { canonical: `/services/${slug}` },
   };
 }

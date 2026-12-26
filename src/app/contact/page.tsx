@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 const NEXT = [
   ["We talk", "Shaleen Sharma takes the first call and asks what is slowing you down."],
-  ["We sign an NDA", "It is signed before we see any client data."],
+  ["We sign an NDA", "It is signed before we see any of your data."],
   ["You send one month", "Pick the messiest. You judge the result before you commit."],
 ];
 

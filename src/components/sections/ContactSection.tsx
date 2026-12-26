@@ -99,7 +99,7 @@ export function ContactSection({ page = false }: { page?: boolean }) {
           </div>
 
           <div className="contact-form-card">
-            <p className="contact-form-title">Tell us about your firm</p>
+            <p className="contact-form-title">Tell us about your business</p>
             <form
               onSubmit={handleSubmit}
               style={{

@@ -24,7 +24,7 @@ export const REGION_DATA: Record<RegionKey, RegionContent> = {
     pack: "Year-end accounts",
     vatDue: "VAT return",
     law: "UK GDPR",
-    firm: "accountancy practice",
+    firm: "business",
     season: "the busy season",
     soft: "Xero, QuickBooks and Sage",
     who: "UK",
@@ -42,7 +42,7 @@ export const REGION_DATA: Record<RegionKey, RegionContent> = {
     pack: "Year-end financials",
     vatDue: "Sales tax return",
     law: "US data terms",
-    firm: "CPA firm",
+    firm: "business",
     season: "tax season",
     soft: "QuickBooks, Xero and Sage",
     who: "US",
@@ -75,7 +75,7 @@ export const howSteps = (region: RegionContent) => [
   },
   {
     step: "You sign off",
-    desc: "You approve, file or send it on to your client.",
+    desc: "You approve the work before anything is filed.",
     flags: "uk-us" as const,
   },
 ];
