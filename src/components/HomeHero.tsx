@@ -24,8 +24,8 @@ export function HomeHero() {
     },
     {
       title: uk
-        ? "Bookkeeping, payroll and VAT, handled by one team."
-        : "Bookkeeping, payroll and sales tax, handled by one team.",
+        ? "Bookkeeping, VAT and year-end accounts, handled by one team."
+        : "Bookkeeping, sales tax and month-end close, handled by one team.",
       note: "In the software you use",
       sub: m.soft,
     },

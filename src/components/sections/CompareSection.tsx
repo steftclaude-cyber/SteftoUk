@@ -79,7 +79,7 @@ export function CompareSection() {
           <div>
             <b style={{ fontSize: 18, color: "#0e57a6" }}>Qualified reviewers</b>
             <br />
-            [number of CA, ACCA, CPA]
+            Led by an ACCA professional with five years in UK accounting
           </div>
           <div>
             <b style={{ fontSize: 18, color: "#0e57a6" }}>NDA first</b>

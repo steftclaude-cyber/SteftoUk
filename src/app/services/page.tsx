@@ -4,7 +4,7 @@ import { ServicesIndex } from "@/components/ServicesIndex";
 
 export const metadata: Metadata = {
   title: "Accounting services",
-  description: "Bookkeeping, year-end and month-end, payroll, VAT and sales tax, tax returns, management accounts and software migration.",
+  description: "Bookkeeping and bank reconciliations, accounts payable and receivable, VAT, month-end accounting and year-end accounts.",
   alternates: { canonical: "/services" },
 };
 

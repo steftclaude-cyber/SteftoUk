@@ -4,7 +4,7 @@ import { ContactSection } from "@/components/sections/ContactSection";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Book a call with Stefto Global about bookkeeping, payroll, tax or accounts.",
+  description: "Book a call with Stefto Global about bookkeeping, VAT, month-end or year-end accounts.",
   alternates: { canonical: "/contact" },
 };
 

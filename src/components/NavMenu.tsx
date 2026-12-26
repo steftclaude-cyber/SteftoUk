@@ -56,12 +56,10 @@ interface Panel {
 // Order follows REGION_DATA.services, which is the same for both countries
 const SERVICE_ICONS = [
   "M4 5a2 2 0 0 1 2-2h14v18H6a2 2 0 0 1-2-2zM4 19a2 2 0 0 1 2-2h14",
-  "M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4",
-  "M2 6h20v12H2zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6 12h.01M18 12h.01",
-  "M5 3v18l2.5-1.5L10 21l2-1.5 2 1.5 2.5-1.5L19 21V3zM9 8h6M9 12h6",
-  "M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5",
-  "M4 4v16h16M8 16v-4M12 16V8M16 16v-6",
   "M4 8h15l-4-4M20 16H5l4 4",
+  "M5 3v18l2.5-1.5L10 21l2-1.5 2 1.5 2.5-1.5L19 21V3zM9 8h6M9 12h6",
+  "M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4",
+  "M6 3h8l5 5v13H6zM14 3v5h5M9 13h7M9 17h5",
 ];
 
 function Icon({ path }: { path: string }) {

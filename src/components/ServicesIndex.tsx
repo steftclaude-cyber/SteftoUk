@@ -13,10 +13,10 @@ export function ServicesIndex() {
   return (
     <>
       <PageHero
-        title="Seven jobs, one team"
+        title="Five jobs, one team"
         background="#ffe1a6"
         dark={false}
-        lead={`Take one service or all of them. We work in ${m.soft}, and a second person checks every file.`}
+        lead={`Take one service or all of them. The team is led by an ACCA professional with five years of UK accounting experience. We work in ${m.soft}, and a second person checks every file.`}
         visual={<CurrencyPlates />}
       />
       <section className="service-list">

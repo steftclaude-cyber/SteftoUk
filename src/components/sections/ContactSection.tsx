@@ -14,7 +14,7 @@ export function ContactSection({ page = false }: { page?: boolean }) {
   const [need, setNeed] = useState<string>(SERVICE_SLUGS[0]);
   const [sent, setSent] = useState("");
 
-  // Service pages link here with ?service=payroll
+  // Service pages link here with ?service=year-end
   useEffect(() => {
     const wanted = new URLSearchParams(window.location.search).get("service");
     if (SERVICE_SLUGS.some((slug) => slug === wanted)) setNeed(wanted!);

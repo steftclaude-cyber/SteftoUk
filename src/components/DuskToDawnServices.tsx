@@ -107,7 +107,7 @@ function BookkeepingSummary({ cur }: { cur: string }) {
 }
 
 export function DuskToDawnServices({ region: m }: DuskToDawnServicesProps) {
-  const [s0, s1, s2, s3, s4, s5, s6] = m.services;
+  const [s0, s1, s2, s3, s4] = m.services;
 
   return (
     <section
@@ -131,10 +131,10 @@ export function DuskToDawnServices({ region: m }: DuskToDawnServicesProps) {
             textWrap: "balance",
           }}
         >
-          From dusk to dawn, seven jobs done.{" "}
+          From dusk to dawn, five jobs done.{" "}
           <span style={{ fontWeight: 500, color: "#5b6fa8" }}>
             Hand off a complete set of{" "}
-            <span style={{ color: "#0e57a6", fontWeight: 700 }}>bookkeeping, tax and payroll services</span>{" "}
+            <span style={{ color: "#0e57a6", fontWeight: 700 }}>bookkeeping, VAT and accounts services</span>{" "}
             for your {m.firm} – designed to work individually or together.
           </span>
         </h2>
@@ -155,14 +155,8 @@ export function DuskToDawnServices({ region: m }: DuskToDawnServicesProps) {
           {/* Row 2: three equal */}
           <div className="wb-row wb-row-mid">
             <ServiceCard item={s1} index={1} region={m} tone="wb-tone-3" />
-            <ServiceCard item={s3} index={3} region={m} tone="wb-tone-4" accent />
-            <ServiceCard item={s2} index={2} region={m} tone="wb-tone-5" />
-          </div>
-
-          {/* Row 3: narrow + wide, mirror of row 1 */}
-          <div className="wb-row wb-row-bottom">
-            <ServiceCard item={s5} index={5} region={m} tone="wb-tone-7" />
-            <ServiceCard item={s6} index={6} region={m} tone="wb-tone-6" accent wide />
+            <ServiceCard item={s2} index={2} region={m} tone="wb-tone-4" accent />
+            <ServiceCard item={s3} index={3} region={m} tone="wb-tone-5" />
           </div>
         </div>
 

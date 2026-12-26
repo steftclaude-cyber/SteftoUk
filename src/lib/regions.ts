@@ -9,14 +9,12 @@ export interface RegionContent {
   cur: string;
   pack: string;
   vatDue: string;
-  taxMonth: string;
   law: string;
   firm: string;
   season: string;
   soft: string;
   who: string;
   client: string;
-  days: number[];
   services: ServiceItem[];
 }
 
@@ -25,44 +23,36 @@ export const REGION_DATA: Record<RegionKey, RegionContent> = {
     cur: "£",
     pack: "Year-end accounts",
     vatDue: "VAT return",
-    taxMonth: "January",
     law: "UK GDPR",
     firm: "accountancy practice",
-    season: "Self Assessment season",
+    season: "the busy season",
     soft: "Xero, QuickBooks and Sage",
     who: "UK",
     client: "Ltd",
-    days: Array.from({ length: 12 }, (_, i) => i + 20),
     services: [
-      { t: "Bookkeeping", d: "Sales, purchases and bank feeds matched and kept current." },
-      { t: "Year-end accounts", d: "Statutory accounts and working papers, ready to review." },
-      { t: "Payroll", d: "Payslips, RTI files and pension uploads." },
-      { t: "VAT & MTD", d: "Returns prepared for filing under Making Tax Digital." },
-      { t: "Corporation tax & Self Assessment", d: "Computations and returns drafted for your approval." },
-      { t: "Management accounts", d: "Profit and loss, balance sheet and cash each month." },
-      { t: "Xero, QuickBooks & Sage migration", d: "Balances moved and checked, old system closed." },
+      { t: "Bookkeeping and bank reconciliations", d: "Sales, purchases and bank feeds matched, and every account reconciled." },
+      { t: "Accounts payable and receivable", d: "Supplier bills and customer invoices recorded, matched and kept current." },
+      { t: "VAT support", d: "Returns prepared for filing under Making Tax Digital." },
+      { t: "Month-end accounting", d: "Accruals, prepayments and reconciliations, closed every month." },
+      { t: "Year-end accounts preparation", d: "Statutory accounts and working papers, ready to review." },
     ],
   },
   us: {
     cur: "$",
-    pack: "Month-end close",
+    pack: "Year-end financials",
     vatDue: "Sales tax return",
-    taxMonth: "April",
     law: "US data terms",
     firm: "CPA firm",
     season: "tax season",
     soft: "QuickBooks, Xero and Sage",
     who: "US",
     client: "Inc",
-    days: Array.from({ length: 12 }, (_, i) => i + 4),
     services: [
-      { t: "Bookkeeping", d: "Sales, bills and bank feeds matched and kept current." },
-      { t: "Month-end close", d: "Accruals, schedules and a close checklist to review." },
-      { t: "Payroll support", d: "Pay runs prepared and reconciled in your system." },
+      { t: "Bookkeeping and bank reconciliations", d: "Sales, bills and bank feeds matched, and every account reconciled." },
+      { t: "Accounts payable and receivable", d: "Vendor bills and customer invoices recorded, matched and kept current." },
       { t: "Sales tax", d: "State returns prepared for your approval." },
-      { t: "1099 & tax preparation", d: "Workpapers and draft returns for your CPA." },
-      { t: "Management reporting", d: "Profit and loss, balance sheet and cash each month." },
-      { t: "QuickBooks & Xero migration", d: "Balances moved and checked, old system closed." },
+      { t: "Month-end close", d: "Accruals, schedules and a close checklist to review." },
+      { t: "Year-end close", d: "Financial statements and workpapers, ready for your CPA." },
     ],
   },
 };
@@ -147,8 +137,3 @@ export const COMPARISON_ROWS = [
   ["Recruitment and training", "We do it", "You search again each time", "You pay for both"],
 ] as const;
 
-export const PAYROLL_SAMPLE = [
-  { initials: "AK", name: "A. Khan", amount: "2,180.00", pct: "82%", color: "#0e57a6" },
-  { initials: "JM", name: "J. Moore", amount: "1,940.00", pct: "72%", color: "#dd222d" },
-  { initials: "SP", name: "S. Patel", amount: "2,415.00", pct: "92%", color: "#5b6fa8" },
-] as const;

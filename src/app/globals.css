@@ -404,9 +404,6 @@ html {
     flex: none;
     display: none;
   }
-  .bento-migration {
-    flex-direction: column;
-  }
 }
 
 /* Footer, same design as www.stefto.com */

@@ -3,12 +3,10 @@ import type { RegionKey } from "./regions";
 /** Same order as REGION_DATA[region].services, which holds each service's name and one-line description */
 export const SERVICE_SLUGS = [
   "bookkeeping",
-  "year-end-and-month-end",
-  "payroll",
+  "payables-and-receivables",
   "vat-and-sales-tax",
-  "tax-returns",
-  "management-accounts",
-  "software-migration",
+  "month-end",
+  "year-end",
 ] as const;
 
 export type ServiceSlug = (typeof SERVICE_SLUGS)[number];
@@ -26,26 +24,19 @@ export const SERVICE_THEMES: { background: string; dark: boolean }[] = [
   { background: "#cde1fb", dark: false },
   { background: "#044f9e", dark: true },
   { background: "#ffc0ad", dark: false },
-  { background: "#d4e6fd", dark: false },
-  { background: "#18295c", dark: true },
 ];
 
 export const SERVICE_DETAILS: Record<RegionKey, ServiceDetailText[]> = {
   uk: [
     {
       send: ["Sales and purchase invoices", "Receipts, as photos or scans", "Bank feeds or statements"],
-      work: ["Post and code each entry", "Match it to the bank", "Chase the entries that don't match", "Have a second person check the file"],
-      receive: ["Books that are up to date", "A short list of queries", "A reconciled bank balance"],
+      work: ["Post and code each entry", "Reconcile each bank and card account", "Chase the entries that don't match", "Have a second person check the file"],
+      receive: ["Books that are up to date", "Reconciled bank and card balances", "A short list of queries"],
     },
     {
-      send: ["The closing trial balance", "Bank, loan and stock balances at year end", "Last year's accounts"],
-      work: ["Post accruals, prepayments and depreciation", "Agree each balance to its support", "Draft the statutory accounts", "Review the file before you see it"],
-      receive: ["Draft statutory accounts", "Working papers behind each figure", "Queries listed in one place"],
-    },
-    {
-      send: ["Hours, salaries and changes for the period", "Starters and leavers", "Pension scheme details"],
-      work: ["Work out gross to net pay", "Compare it with last period", "Prepare RTI and pension files", "Check the run a second time"],
-      receive: ["Payslips ready to issue", "RTI files ready to submit", "A pension upload file"],
+      send: ["Supplier bills and statements", "Sales invoices and remittances", "Your payment run dates"],
+      work: ["Record and code each bill and invoice", "Match payments and receipts to them", "Reconcile supplier statements", "Have a second person check the ledgers"],
+      receive: ["Aged creditor and debtor lists", "A payment run ready to approve", "A list of overdue customer invoices"],
     },
     {
       send: ["Access to your bookkeeping software", "Sales and purchase records for the quarter", "Your VAT scheme"],
@@ -53,36 +44,26 @@ export const SERVICE_DETAILS: Record<RegionKey, ServiceDetailText[]> = {
       receive: ["A return ready for your approval", "The figures behind each box", "A list of items to confirm"],
     },
     {
-      send: ["Final accounts or income records", "Last year's return", "Details of reliefs and allowances you claim"],
-      work: ["Prepare the tax computation", "Draft the return", "Compare it with last year", "Review it before it reaches you"],
-      receive: ["A draft return", "The computation behind it", "Points that need your decision"],
+      send: ["Access to your ledger", "Bank, card and loan statements", "Your month-end timetable"],
+      work: ["Post accruals, prepayments and recurring entries", "Reconcile the balance sheet accounts", "Update the supporting schedules", "Work through the close checklist"],
+      receive: ["A closed month to review", "Profit and loss and balance sheet", "Queries listed in one place"],
     },
     {
-      send: ["Up-to-date books, or let us keep them", "Your budget, if you have one", "The layout you like to read"],
-      work: ["Close the month", "Prepare profit and loss, balance sheet and cash", "Explain the larger movements", "Check the pack a second time"],
-      receive: ["A monthly pack in your layout", "Notes on what changed", "Figures that agree to the ledger"],
-    },
-    {
-      send: ["Access to the old and new systems", "Your chart of accounts", "The date you want to switch"],
-      work: ["Map the old accounts to the new ones", "Move balances and open items", "Compare both systems line by line", "Get your approval before the old one closes"],
-      receive: ["A new system ready to use", "A before and after comparison", "A record of every mapping"],
+      send: ["The closing trial balance", "Bank, loan and stock balances at year end", "Last year's accounts"],
+      work: ["Post accruals, prepayments and depreciation", "Agree each balance to its support", "Draft the statutory accounts", "Review the file before you see it"],
+      receive: ["Draft statutory accounts", "Working papers behind each figure", "Queries listed in one place"],
     },
   ],
   us: [
     {
       send: ["Sales and vendor bills", "Receipts, as photos or scans", "Bank and card feeds or statements"],
-      work: ["Post and code each entry", "Match it to the bank", "Chase the entries that don't match", "Have a second person check the file"],
-      receive: ["Books that are up to date", "A short list of queries", "A reconciled bank balance"],
+      work: ["Post and code each entry", "Reconcile each bank and card account", "Chase the entries that don't match", "Have a second person check the file"],
+      receive: ["Books that are up to date", "Reconciled bank and card balances", "A short list of queries"],
     },
     {
-      send: ["Access to your ledger", "Bank, card and loan statements", "Your close calendar"],
-      work: ["Post accruals and recurring entries", "Reconcile the balance sheet accounts", "Update the supporting schedules", "Work through the close checklist"],
-      receive: ["A closed month to review", "Schedules behind each balance", "Queries listed in one place"],
-    },
-    {
-      send: ["Hours, salaries and changes for the period", "New hires and departures", "Access to your payroll system"],
-      work: ["Prepare the pay run in your system", "Compare it with last period", "Reconcile it to the ledger", "Check the run a second time"],
-      receive: ["A pay run ready to approve", "A list of changes since last time", "A payroll reconciliation"],
+      send: ["Vendor bills and statements", "Customer invoices and payments", "Your payment run dates"],
+      work: ["Record and code each bill and invoice", "Match payments and receipts to them", "Reconcile vendor statements", "Have a second person check the ledgers"],
+      receive: ["Aged payables and receivables", "A payment run ready to approve", "A list of overdue customer invoices"],
     },
     {
       send: ["Sales by state", "Exemption certificates", "The states where you are registered"],
@@ -90,19 +71,14 @@ export const SERVICE_DETAILS: Record<RegionKey, ServiceDetailText[]> = {
       receive: ["Returns ready for your approval", "The figures behind each one", "A list of items to confirm"],
     },
     {
-      send: ["The year's books", "Last year's return", "Contractor payments and W-9 details"],
-      work: ["Prepare the workpapers", "Draft the 1099s", "Draft the return for your CPA", "Review the file before it leaves us"],
-      receive: ["Workpapers in order", "Draft 1099s and returns", "Points that need a decision"],
+      send: ["Access to your ledger", "Bank, card and loan statements", "Your close calendar"],
+      work: ["Post accruals and recurring entries", "Reconcile the balance sheet accounts", "Update the supporting schedules", "Work through the close checklist"],
+      receive: ["A closed month to review", "Schedules behind each balance", "Queries listed in one place"],
     },
     {
-      send: ["Up-to-date books, or let us keep them", "Your budget, if you have one", "The layout you like to read"],
-      work: ["Close the month", "Prepare profit and loss, balance sheet and cash", "Explain the larger movements", "Check the pack a second time"],
-      receive: ["A monthly pack in your layout", "Notes on what changed", "Figures that agree to the ledger"],
-    },
-    {
-      send: ["Access to the old and new systems", "Your chart of accounts", "The date you want to switch"],
-      work: ["Map the old accounts to the new ones", "Move balances and open items", "Compare both systems line by line", "Get your approval before the old one closes"],
-      receive: ["A new system ready to use", "A before and after comparison", "A record of every mapping"],
+      send: ["The year's books", "Bank, loan and inventory balances at year end", "Last year's financial statements"],
+      work: ["Post the year-end adjustments", "Agree each balance to its support", "Prepare the financial statements", "Review the file before it reaches your CPA"],
+      receive: ["Year-end financial statements", "Workpapers behind each figure", "Queries listed in one place"],
     },
   ],
 };
